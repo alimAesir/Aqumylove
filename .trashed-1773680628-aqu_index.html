@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>love</title>
+
+<!-- Romantic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #ffd6e7, #fff);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Sections */
+section {
+    display: none;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.active {
+    display: block;
+}
+
+/* Romantic Heading */
+h1, h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #ff1493;
+    text-shadow: 0 0 15px rgba(255,105,180,0.6);
+}
+
+/* Floating emojis */
+.floatEmoji {
+    position: fixed;
+    font-size: 22px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Buttons */
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #ff69b4;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1493;
+    transform: scale(1.05);
+}
+
+/* maybe not move */
+#maybeBtn {
+    position: relative;
+}
+
+/* Journey */
+.year {
+    background: white;
+    margin: 10px auto;
+    padding: 10px;
+    width: 220px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.content {
+    display: none;
+}
+
+.bar {
+    height: 10px;
+    background: pink;
+    border-radius: 10px;
+}
+
+/* Big heart popup */
+#bigHeart {
+    display: none;
+    margin-top: 20px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.whiteText {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Top right next */
+.topRight {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+/* Image float */
+.floatImg {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: floatImage 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatImage {
+    from { transform: translateY(0);}
+    to { transform: translateY(-12px);}
+}
+
+/* Heart bubble final */
+.heartBubble {
+    position: relative;
+    display: inline-block;
+    background: pink;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 50px;
+    font-size: 18px;
+    animation: pop 0.8s ease forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(0);}
+    100% { transform: scale(1);}
+}
+
+input[type="text"] {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Floating Emojis -->
+<script>
+const emojis = ["❤️","🌸","🐼","🦝"];
+for(let i=0;i<25;i++){
+    let e=document.createElement("div");
+    e.className="floatEmoji";
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(Math.random()*5+5)+"s";
+    e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(e);
+}
+</script>
+
+<!-- INTRO -->
+<section id="intro" class="active">
+    <h1>Our Love Story</h1>
+    <img src="https://images.unsplash.com/photo-1529634894767-06f8f9c44a54" class="floatImg">
+    <p style="font-size:18px;">
+        From the moment our paths intertwined,<br>
+        My world found a new meaning…<br>
+        A softer light, a warmer touch,<br>
+        A love that grows deeper with time.
+    </p>
+    <button onclick="showJourney()">Start Our Journey</button>
+    <button id="maybeBtn" onclick="moveButton()">maybe not 🥹</button>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+    <h2>Our Journey</h2>
+    <div style="background:white;padding:8px;border-radius:20px;display:inline-block;">
+        💭 click on years
+    </div>
+
+    <div class="year" onclick="toggleYear(this)">2022<div class="content"><div class="bar" style="width:60%"></div>60%</div></div>
+    <div class="year" onclick="toggleYear(this)">2023<div class="content"><div class="bar" style="width:70%"></div>70%</div></div>
+    <div class="year" onclick="toggleYear(this)">2024<div class="content"><div class="bar" style="width:80%"></div>80%</div></div>
+    <div class="year" onclick="toggleYear(this)">2025<div class="content"><div class="bar" style="width:90%"></div>90%</div></div>
+    <div class="year" onclick="toggleYear(this)">2026<div class="content"><div class="bar" style="width:100%"></div>100%</div></div>
+
+    <div id="bigHeart">
+        ❤️<div class="whiteText">More years to come</div>
+        <br>
+        <button onclick="showSlide2()">👩‍❤️‍💋‍👨 next</button>
+    </div>
+</section>
+
+<!-- SLIDE 2 -->
+<section id="slide2">
+    <button class="topRight" onclick="showPassword()">👩‍❤️‍💋‍👨 next</button>
+    <h2>👩‍❤️‍💋‍👨</h2>
+    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7" class="floatImg">
+    <p>
+        Your presence in my life is like a ray of sunshine that brightens my days.
+        I find myself constantly amazed by the depth of your kindness and the warmth of your heart.
+    </p>
+</section>
+
+<!-- PASSWORD -->
+<section id="password">
+    <h2>Unlock Our Secret</h2>
+    <p style="margin-top:50px;">What was the first nickname I gave you?</p>
+    <input type="text" id="answer">
+    <br><br>
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="hint"></p>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+    <p id="poem"></p>
+    <div id="checklist" style="display:none;">
+        <p>Do you love me <input type="checkbox" class="q"></p>
+        <p>Do you have my heart <input type="checkbox" class="q"></p>
+        <p>Do you think about me <input type="checkbox" class="q"></p>
+        <button onclick="submitChecklist()">Submit</button>
+        <div id="result"></div>
+    </div>
+</section>
+
+<script>
+
+function showJourney(){
+    intro.classList.remove("active");
+    journey.classList.add("active");
+}
+
+function moveButton(){
+    maybeBtn.style.position="absolute";
+    maybeBtn.style.left=Math.random()*80+"vw";
+    maybeBtn.style.top=Math.random()*80+"vh";
+}
+
+let clicked=0;
+function toggleYear(el){
+    let c=el.querySelector(".content");
+    if(c.style.display!=="block"){
+        c.style.display="block";
+        clicked++;
+    }
+    if(clicked>=5){
+        bigHeart.style.display="block";
+    }
+}
+
+function showSlide2(){
+    journey.classList.remove("active");
+    slide2.classList.add("active");
+}
+
+function showPassword(){
+    slide2.classList.remove("active");
+    password.classList.add("active");
+}
+
+let attempt=0;
+function checkAnswer(){
+    let ans=document.getElementById("answer").value;
+    if(ans==="Hamster"){
+        password.classList.remove("active");
+        final.classList.add("active");
+        poem.innerHTML=
+        `Every moment, my heart does say,<br>
+        You are the one for whom it prays.<br>
+        Every word my lips utter, too,<br>
+        Is filled with thoughts of only you.`;
+        checklist.style.display="block";
+    } else {
+        attempt++;
+        if(attempt==1){
+            hint.innerText="Hint: it's cute small and fuzzy";
+        } else {
+            hint.innerText="🐹";
+        }
+    }
+}
+
+function submitChecklist(){
+    let checks=document.querySelectorAll(".q");
+    let all=true;
+    checks.forEach(c=>{
+        if(!c.checked) all=false;
+    });
+
+    if(all){
+        result.innerHTML=`<div class="heartBubble">we are together forever ♾️ ❤️💕</div>`;
+    } else {
+        result.innerText="try again please";
+    }
+}
+
+</script>
+
+</body>
+</html>
